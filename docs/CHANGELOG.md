@@ -7,6 +7,11 @@ iniziale: non tutte le voci sono state verificate su hardware.
 
 ### Aggiunto
 
+- **Microfono per nome, non per indice.** `voice.recorder.device` accetta il nome
+  (`Microfono MacBook Pro`) e lo risolve a ogni avvio. L'indice numerico `3` era
+  diventato invalido dopo un riavvio, causando «Registrazione non riuscita» ogni
+  secondo e nessuna risposta ai comandi vocali. 487 test superati.
+
 - **VAD più reattivo.** `vad_silence_s` 0,7 s, `vad_start_timeout_s` 3,5 s e
   `listen_seconds` 4 s riducono l’attesa dopo la wake word e dopo il comando,
   senza cambiare i modelli Vosk. 487 test superati.

@@ -151,8 +151,23 @@ class SoundDeviceRecorder:
 
     def _device_arg(self):
         value = str(self.device or "").strip()
+        if not value:
+            return None
         if value.isdigit():
             return int(value)
+        module = self.module()
+        if module is None:
+            return None
+        wanted = value.lower()
+        try:
+            for index, info in enumerate(module.query_devices()):
+                if int(info.get("max_input_channels", 0) or 0) <= 0:
+                    continue
+                name = str(info.get("name", "") or "")
+                if wanted == name.lower() or wanted in name.lower():
+                    return index
+        except Exception:  # pragma: no cover - dipende dal HAL
+            return None
         return None
 
     def status(self) -> Dict[str, Any]:
