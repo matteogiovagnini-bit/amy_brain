@@ -647,9 +647,9 @@ Poi in `~/.amy/config.json`:
 }
 ```
 
-Vosk è offline; i modelli sono locali. Per la wake word si può usare un modello
-inglese separato, più preciso su «Amy», mentre i comandi usano il modello
-italiano:
+Vosk è offline; i modelli sono locali. La wake word usa lo stesso modello italiano ma una grammatica di frasi intere,
+come «Svegliati Amy»; i comandi usano il riconoscimento pieno. In alternativa si
+può indicare un modello inglese separato in `voice.wake_word.vosk_model`.
 
 ```json
 {
@@ -660,8 +660,8 @@ italiano:
     },
     "wake_word": {
       "engine": "vosk",
-      "vosk_model": "~/.amy/models/vosk/vosk-model-small-en-us-0.15",
-      "grammar": ["amy", "hey amy", "hi amy", "[unk]"]
+      "vosk_model": "~/.amy/models/vosk/vosk-model-small-it-0.22",
+      "grammar": ["svegliati amy", "sveglia amy", "ehi amy", "ciao amy", "amy", "[unk]"]
     }
   }
 }

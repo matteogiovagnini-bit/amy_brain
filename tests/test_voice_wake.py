@@ -26,6 +26,13 @@ class WakeWordTests(unittest.TestCase):
     def test_exact_phrase(self) -> None:
         self.assertTrue(self.detector.matches("Amy, che ore sono?"))
 
+    def test_jarvis_style_wake_phrase(self) -> None:
+        detector = WakeWordDetector("amy", 0.5)
+        for phrase in ("Svegliati Amy", "Sveglia Amy", "Svegliati me"):
+            self.assertTrue(detector.matches(phrase), phrase)
+        self.assertFalse(detector.matches("me"))
+        self.assertEqual(detector.extract_command("Svegliati Amy che ore sono"), "che ore sono")
+
     def test_phrase_with_prefix(self) -> None:
         self.assertTrue(self.detector.matches("ehi Amy che ore sono"))
 

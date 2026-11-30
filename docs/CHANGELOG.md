@@ -7,6 +7,11 @@ iniziale: non tutte le voci sono state verificate su hardware.
 
 ### Aggiunto
 
+- **Wake word in stile Jarvis.** Frase «Svegliati Amy» / «Sveglia Amy» con
+  grammatica Vosk italiana; il riconoscitore tollera «Svegliati me» e «Sveglia
+  Amy», ma «me» da solo non sveglia. Il comando può seguire nella stessa frase.
+  1 test nuovo (488 totali).
+
 - **Microfono per nome, non per indice.** `voice.recorder.device` accetta il nome
   (`Microfono MacBook Pro`) e lo risolve a ogni avvio. L'indice numerico `3` era
   diventato invalido dopo un riavvio, causando «Registrazione non riuscita» ogni

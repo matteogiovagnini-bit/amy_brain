@@ -16,7 +16,7 @@ import re
 import unicodedata
 from typing import List, Optional, Sequence, Tuple
 
-PREFIXES = ("ehi", "hey", "ok", "okay", "oh", "ei", "ciao")
+PREFIXES = ("ehi", "hey", "ok", "okay", "oh", "ei", "ciao", "svegliati", "sveglia", "svegli", "ascolta")
 
 
 def normalize(text: str) -> str:
@@ -107,9 +107,12 @@ class WakeWordDetector:
         """Restituisce (primo token, indice del token della wake word) o (-1, -1)."""
         if not tokens:
             return -1, -1
-        for index, token in enumerate(tokens[:2]):
-            if index == 1 and tokens[0] not in PREFIXES:
+        for index, token in enumerate(tokens[:3]):
+            if index > 0 and tokens[index - 1] not in PREFIXES and index > 1:
                 break
+            if index == 1 and tokens[0] in PREFIXES and token in {"me", "mi", "mì"}:
+                # «Svegliati me» è una trascrizione frequente di «Svegliati Amy».
+                return 0, index
             if self._token_matches(token):
                 return 0, index
         return -1, -1
