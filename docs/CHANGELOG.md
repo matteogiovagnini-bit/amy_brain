@@ -7,6 +7,11 @@ iniziale: non tutte le voci sono state verificate su hardware.
 
 ### Aggiunto
 
+- **Grafica in stile Jarvis.** Il canvas dei neuroni ora copre tutto lo schermo:
+  rete di nodi con collegamenti, orb centrale con anelli, archi e tacche. Palette
+  blu Jarvis e font monospace locale, senza Google Fonts né CDN. 488 test
+  superati.
+
 - **Wake word in stile Jarvis.** Frase «Svegliati Amy» / «Sveglia Amy» con
   grammatica Vosk italiana; il riconoscitore tollera «Svegliati me» e «Sveglia
   Amy», ma «me» da solo non sveglia. Il comando può seguire nella stessa frase.

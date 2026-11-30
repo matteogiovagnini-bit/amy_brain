@@ -11,7 +11,7 @@ La stessa interfaccia è anche servita come **console web locale** dal comando
 terminale o da un browser remoto sulla stessa macchina). Backend e frontend sono
 identici in entrambi i casi.
 
-Identità visiva: **Amy Core**. Sfondo nero/notte, firma ciano e blu elettrico,
+Identità visiva: **Amy Core**, con richiami all’HUD di Jarvis. Sfondo nero/notte, firma ciano e blu elettrico,
 nucleo centrale con anelli e archi originali disegnati in SVG e CSS. Attorno al
 nucleo fluttua un **campo di neuroni** su canvas: nodi luminosi, dendriti brevi e
 sinapsi tra vicini. Sopra gli anelli, un **HUD radiale** in SVG mostra archi
