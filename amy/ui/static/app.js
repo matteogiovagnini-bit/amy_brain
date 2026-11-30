@@ -803,12 +803,25 @@
       text("voiceNote", "La chat testuale funziona. Per i comandi vocali servono microfono e trascrizione locale (sounddevice e faster-whisper).");
     }
 
-    pill(
-      "voicePill",
-      voice.ready_for_voice_commands ? "voce · pronta" : "voce · solo testo",
-      voice.ready_for_voice_commands ? "ok" : "warn",
-      voice.ready_for_voice_commands ? "Sintesi e comandi vocali disponibili" : "La sintesi può essere disponibile anche senza microfono"
-    );
+    if (voice.speaking) {
+      pill("voicePill", "voce · parla", "ok", "Sintesi vocale in corso");
+    } else if (wake.running) {
+      pill(
+        "voicePill",
+        "voce · in ascolto",
+        "ok",
+        "Ascolto continuo attivo: di' «Svegliati Amy»; il microfono resta chiuso mentre Amy parla"
+      );
+    } else {
+      pill(
+        "voicePill",
+        voice.ready_for_voice_commands ? "voce · pronta" : "voce · solo testo",
+        voice.ready_for_voice_commands ? "ok" : "warn",
+        voice.ready_for_voice_commands
+          ? "Sintesi e comandi vocali disponibili"
+          : "La sintesi può essere disponibile anche senza microfono"
+      );
+    }
   }
 
   function renderRobot(data) {
@@ -1877,9 +1890,11 @@
     if (send) send.disabled = app.busy;
     if (mic) {
       mic.disabled = app.busy || !app.voiceReady;
-      mic.title = app.voiceReady
-        ? "Ascolta dal microfono del Mac per " + LISTEN_SECONDS + " secondi"
-        : "Microfono o riconoscimento vocale non configurati";
+      mic.title = app.wakeRunning
+        ? "Ascolto continuo attivo: di' «Svegliati Amy». Il pulsante microfono serve per un ascolto singolo."
+        : app.voiceReady
+          ? "Ascolta dal microfono del Mac per " + LISTEN_SECONDS + " secondi"
+          : "Microfono o riconoscimento vocale non configurati";
     }
     if (newSessionButton) newSessionButton.disabled = app.busy;
   }

@@ -7,6 +7,11 @@ iniziale: non tutte le voci sono state verificate su hardware.
 
 ### Aggiunto
 
+- **Indicatore vocale più chiaro.** La pillola in alto mostra «voce · in ascolto»
+  quando il wake word è attivo, «voce · parla» durante la sintesi e «voce · pronta»
+  quando è fermo. Il microfono della barra comandi resta il pulsante per un
+  ascolto singolo e il suo tooltip lo spiega. 488 test superati.
+
 - **Grafica in stile Jarvis.** Il canvas dei neuroni ora copre tutto lo schermo:
   rete di nodi con collegamenti, orb centrale con anelli, archi e tacche. Palette
   blu Jarvis e font monospace locale, senza Google Fonts né CDN. 488 test
